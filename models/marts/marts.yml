@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: mart_tenant_monthly_revenue
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+  - name: mart_tenant_top_customers
+    columns:
+      - name: tenant_id
+        tests: [not_null]

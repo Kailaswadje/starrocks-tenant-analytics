@@ -1,0 +1,21 @@
+name: sr_analytics
+version: "1.0.0"
+config-version: 2
+profile: sr_analytics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  sr_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+      +distributed_by: ['tenant_id']
+      +buckets: 1
+      +properties: {"replication_num": "1"}   # single-node StarRocks: one replica only
+
+flags:
+  send_anonymous_usage_stats: false

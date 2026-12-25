@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: lab
+    schema: lab
+    description: Synthetic multi-tenant orders loaded by scripts/load_data.py
+    tables:
+      - name: orders

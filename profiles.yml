@@ -1,0 +1,12 @@
+# Local demo profile: StarRocks in Docker, root user without a password. Local use only.
+sr_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: starrocks
+      host: 127.0.0.1
+      port: 9030
+      schema: analytics
+      username: root
+      password: ""
+      version: "4.1.9"

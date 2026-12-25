@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: tenant_id
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['acme', 'globex', 'initech']
+      - name: order_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['F', 'O', 'P']
